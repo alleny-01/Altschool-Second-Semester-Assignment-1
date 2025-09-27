@@ -15,8 +15,15 @@
 export function sumOfNumbersTo(destination) {
     console.log(destination)
     // write your code here
-    return 0
+   let sum = 0;
+   
+   for(let i = 0; i <= destination; i++){
+    sum = sum + i
+   }
+   return sum
 }
+
+ sumOfNumbersTo(10);
 
 /**
  * Challenge - 2
@@ -29,11 +36,17 @@ export function sumOfNumbersTo(destination) {
 export function evenNumbersWithin(destination) {
     console.log(destination)
     // get the number from 0 to destination
-    const sum = 0
-    const count = 0
     const arrayOfEvenNumbers = []
 
     // write your code here
+    for (let i = 0; i <= destination; i++) {
+        if (i % 2 === 0) {
+            arrayOfEvenNumbers.push(i);
+        }
+    }
+
+    const sum = arrayOfEvenNumbers.reduce((acc, num) => acc + num, 0);
+    const count = arrayOfEvenNumbers.length;
 
     return {
         count,
@@ -41,6 +54,8 @@ export function evenNumbersWithin(destination) {
         arrayOfEvenNumbers,
     }
 }
+
+evenNumbersWithin(10);
 
 /**
  * Challenge - 3
@@ -60,9 +75,15 @@ export function celsiusToFahrenheit(arrayOfNumbers) {
     const result = []
 
     // write your code here
+    for(let i = 0; i < arrayOfNumbers.length; i++){
+        const convertToFahrenheit = Math.trunc((arrayOfNumbers[i] * 1.8) + 32);
+        result.push(convertToFahrenheit);
+    }
 
     return result
 }
+
+celsiusToFahrenheit([51.21, 23, 0, -55, 100]);
 
 /**
  * Challenge - 4
@@ -76,11 +97,17 @@ export function celsiusToFahrenheit(arrayOfNumbers) {
 export function oddNumbersWithin(destination) {
     console.log(destination)
     // get the number from 0 to destination
-    const sum = 0
-    const count = 0
     const arrayOfOddNumbers = []
 
     // write your code here
+    for(let i = 0; i <= destination; i++){
+        if(i % 2 !== 0){
+            arrayOfOddNumbers.push(i);
+        }
+    }
+
+    const sum = arrayOfOddNumbers.reduce((prev, curr) => prev + curr, 0);
+    const count = arrayOfOddNumbers.length;
 
     return {
         count,
@@ -88,6 +115,8 @@ export function oddNumbersWithin(destination) {
         arrayOfOddNumbers,
     }
 }
+
+oddNumbersWithin(10);
 
 /**
  * Challenge - 5
@@ -101,11 +130,17 @@ export function oddNumbersWithin(destination) {
  */
 export function findMultiples(arrayOfNumbers, factor) {
     console.log(arrayOfNumbers, factor)
-    const sum = 0
-    const count = 0
     const arrayOfMultiples = []
 
     // write your code here
+    for(let i = 0; i < arrayOfNumbers.length; i++){
+        if(arrayOfNumbers[i] % factor === 0){
+            arrayOfMultiples.push(arrayOfNumbers[i]);
+        }
+    }
+
+    const sum = arrayOfMultiples.reduce((prev, curr) => prev + curr, 0);
+    const count = arrayOfMultiples.length;
 
     return {
         count,
@@ -113,6 +148,8 @@ export function findMultiples(arrayOfNumbers, factor) {
         arrayOfMultiples,
     }
 }
+
+findMultiples([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 3);
 
 /**
  * Challenge - 6
@@ -130,9 +167,26 @@ export function calculateFactorials(arrayOfNumbers) {
     const result = []
 
     // write your code here
+    for(let i = 0; i < arrayOfNumbers.length; i++){
+        let num = arrayOfNumbers[i];
+
+             if (num < 0) {
+                result.push(0); // negative numbers → 0
+            } else if (num === 0) {
+                result.push(1); // 0! = 1
+            } else {
+                let factorial = 1;
+                for (let j = 1; j <= num; j++) {
+                factorial *= j;
+            }
+            result.push(factorial);
+        }
+    }
 
     return result
 }
+
+calculateFactorials([0, 1, 2, 3, 4, 5]);
 
 /**
  * Challenge - 7
@@ -146,11 +200,29 @@ export function calculateFactorials(arrayOfNumbers) {
  */
 export function findPrimeNumbers(arrayOfNumbers) {
     console.log(arrayOfNumbers)
-    const sum = 0
-    const count = 0
-    const arrayOfPrimes = []
 
     // write your code here
+    // helper function to check if a number is prime
+    function isPrime(num) {
+        if (num <= 1) return false;
+        if (num === 2) return true;
+        if (num % 2 === 0) return false;
+        for (let i = 3; i <= Math.sqrt(num); i += 2) {
+            if (num % i === 0) return false;
+        }
+        return true;
+    }
+
+    const arrayOfPrimes = [];
+
+    for (let num of arrayOfNumbers) {
+        if (isPrime(num)) {
+            arrayOfPrimes.push(num);
+        }
+    }
+
+    const count = arrayOfPrimes.length;
+    const sum = arrayOfPrimes.reduce((acc, curr) => acc + curr, 0);
 
     return {
         count,
@@ -158,6 +230,8 @@ export function findPrimeNumbers(arrayOfNumbers) {
         arrayOfPrimes,
     }
 }
+
+findPrimeNumbers([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
 
 /**
  * Challenge - 8
@@ -172,9 +246,15 @@ export function doubleTheValues(arrayOfNumbers) {
     const result = []
 
     // write your code here
+    for(let i = 0; i < arrayOfNumbers.length; i++){
+        const double = arrayOfNumbers[i] * 2;
+        result.push(double);
+    }
 
     return result
 }
+
+doubleTheValues([1, 2, 3, 4, 5]);
 
 // ========================
 // DO NOT REMOVE THE EXPORT KEYWORDS
